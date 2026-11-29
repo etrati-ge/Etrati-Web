@@ -1,0 +1,17 @@
+# Secrets: keys, passwords and storage credentials live here, never in git
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite3
+
+# Node
+node_modules/
+build/
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
