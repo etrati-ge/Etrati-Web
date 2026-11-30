@@ -6,10 +6,13 @@ __pycache__/
 *.py[cod]
 .venv/
 *.sqlite3
+# Uploaded covers and EPUBs: the books are kept apart from this code
+backend/media/
 
 # Node
 node_modules/
 build/
+dist/
 
 # Editors and systems
 .idea/
