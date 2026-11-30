@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ეტრატი — ბიბლიოთეკა</title>
+    <meta name="description" content="საჯარო საკუთრებაში არსებული ქართული წიგნები. წაიკითხეთ საიტზე ან ჩამოტვირთეთ EPUB — უფასოდ." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Serif+Georgian:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      // Set the theme before first paint so dark-mode readers never see a white flash.
+      try {
+        const saved = localStorage.getItem('theme')
+        document.documentElement.dataset.theme =
+          saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      } catch {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
+    <style>
+      /* Paint the right colours before the main stylesheet arrives. */
+      html { background: #f4f0e9; color: #2f2b26; }
+      html[data-theme='dark'] { background: #131312; color: #efeae1; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
