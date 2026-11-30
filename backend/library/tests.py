@@ -5,9 +5,21 @@ from io import StringIO
 from pathlib import Path
 
 from django.core.management import call_command
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 
+from .management.commands.import_books import parse_year
 from .models import Book
+
+
+class ParseYearTests(SimpleTestCase):
+    def test_reads_the_year_from_any_date_shape(self):
+        self.assertEqual(parse_year("1887"), 1887)
+        self.assertEqual(parse_year(1887), 1887)
+        self.assertEqual(parse_year("1887-05-01"), 1887)
+
+    def test_missing_or_unreadable_dates_give_none(self):
+        for date in (None, "", "უცნობი", "87"):
+            self.assertIsNone(parse_year(date))
 
 
 def make_book(root, name, **meta):
@@ -62,3 +74,42 @@ class ImportAndApiTests(TestCase):
 
     def test_download_unknown_book_is_404(self):
         self.assertEqual(self.client.get("/books/არარის/download/").status_code, 404)
+
+    def test_skips_folders_missing_a_file(self):
+        make_book(self.src, "უყდო")
+        (Path(self.src) / "უყდო" / "cover.png").unlink()
+        err = StringIO()
+        call_command("import_books", self.src, stdout=StringIO(), stderr=err)
+        self.assertFalse(Book.objects.exists())
+        self.assertIn("უყდო", err.getvalue())
+
+    def test_takes_a_known_category_and_ignores_unknown_ones(self):
+        make_book(self.src, "ა", category="poetry")
+        make_book(self.src, "ბ", category="science-fiction")
+        self.run_import()
+        self.assertEqual(Book.objects.get(slug="ა").category, "poetry")
+        self.assertEqual(Book.objects.get(slug="ბ").category, "")
+
+    def test_reimport_keeps_a_category_set_in_the_admin(self):
+        make_book(self.src, "ა")
+        self.run_import()
+        Book.objects.filter(slug="ა").update(category="drama")
+        self.run_import()
+        self.assertEqual(Book.objects.get(slug="ა").category, "drama")
+
+    def test_list_is_newest_first(self):
+        make_book(self.src, "ა")
+        self.run_import()
+        make_book(self.src, "ბ")
+        self.run_import()
+        slugs = [b["slug"] for b in self.client.get("/api/books/").json()["books"]]
+        self.assertEqual(slugs, ["ბ", "ა"])
+
+    def test_endpoints_are_read_only(self):
+        self.assertEqual(self.client.post("/api/books/").status_code, 405)
+
+    def test_missing_folder_is_an_error(self):
+        from django.core.management.base import CommandError
+
+        with self.assertRaises(CommandError):
+            call_command("import_books", Path(self.src) / "არარის")
