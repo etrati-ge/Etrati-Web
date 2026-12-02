@@ -15,7 +15,7 @@ def parse_year(date):
 
 class Command(BaseCommand):
     help = (
-        "Import books from a folder of PDF2EPUB outputs: one subfolder per book holding "
+        "Import books from a folder of Booksmith outputs: one subfolder per book holding "
         "its .json, .epub and cover.png. The subfolder name becomes the book's URL slug. "
         "Re-running updates books already imported."
     )

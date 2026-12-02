@@ -6,7 +6,7 @@ This is the website, [etrati.ge](https://etrati.ge): a Django + React app showin
 catalogue and serving the downloads. The EPUBs read well on any phone or e-reader.
 
 The books themselves are kept apart from this code. Each is made with
-[PDF2EPUB](https://github.com/andriaberi/PDF2EPUB) and published only once its rights are
+[Booksmith](https://github.com/andriaberi/Booksmith) and published only once its rights are
 checked.
 
 ## Development
