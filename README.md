@@ -1,4 +1,4 @@
-# Etrati
+# Etrati-Web
 
 Etrati: a free digital library of Georgian public-domain books, as EPUBs.
 
